@@ -1,9 +1,8 @@
+import { RouterProvider } from 'react-router'
+import { router } from './router.jsx'
+
 function App() {
-  return (
-    <main className="app">
-      <h1>Planer seansów</h1>
-    </main>
-  )
+  return <RouterProvider router={router} />
 }
 
 export default App
