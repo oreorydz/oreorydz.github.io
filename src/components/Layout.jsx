@@ -1,19 +1,22 @@
-import { Outlet } from 'react-router'
-import Navigation from './Navigation.jsx'
-import './Layout.css'
+import { Outlet } from "react-router";
+import Navigation from "./Navigation";
+import SearchBox from "./SearchBox";
 
 function Layout() {
-  return (
-    <div className="layout">
-      <header className="layout__header">
-        <span className="layout__brand">Planer seansów</span>
-        <Navigation />
-      </header>
-      <main className="layout__main">
-        <Outlet />
-      </main>
-    </div>
-  )
+    return (
+        <div className="layout">
+            <SearchBox />
+
+            <header className="header">
+                <span className="logo">Planer seansów</span>
+                <Navigation />
+            </header>
+
+            <main className="main">
+                <Outlet />
+            </main>
+        </div>
+    );
 }
 
-export default Layout
+export default Layout;

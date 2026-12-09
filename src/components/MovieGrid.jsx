@@ -1,16 +1,13 @@
-import MovieCard from './MovieCard.jsx'
-import './MovieGrid.css'
+import MovieCard from "./MovieCard";
 
 function MovieGrid({ movies }) {
-  return (
-    <ul className="movie-grid">
-      {movies.map((movie) => (
-        <li key={movie.id}>
-          <MovieCard movie={movie} />
-        </li>
-      ))}
-    </ul>
-  )
+    return (
+        <div className="movie-grid">
+            {movies.map(movie => (
+                <MovieCard key={movie.id} movie={movie} />
+            ))}
+        </div>
+    );
 }
 
-export default MovieGrid
+export default MovieGrid;

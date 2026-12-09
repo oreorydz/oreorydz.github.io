@@ -1,29 +1,31 @@
-const BASE_URL = 'https://api.themoviedb.org/3'
-const LANGUAGE = 'pl-PL'
+export const POSTER_URL = "https://image.tmdb.org/t/p/w342";
+export const BACKDROP_URL = "https://image.tmdb.org/t/p/w1280";
 
-export const POSTER_BASE_URL = 'https://image.tmdb.org/t/p/w342'
+const tmdbFetch = async (path, signal) => {
+    const separator = path.includes("?") ? "&" : "?";
 
-async function tmdbFetch(path, { params = {}, signal } = {}) {
-  const token = import.meta.env.VITE_TMDB_TOKEN
+    const response = await fetch(`https://api.themoviedb.org/3${path}${separator}language=pl-PL`, {
+        headers: {
+            Authorization: `Bearer ${import.meta.env.VITE_TMDB_TOKEN}`
+        },
+        signal: signal
+    });
 
-  const url = new URL(`${BASE_URL}${path}`)
-  url.search = new URLSearchParams({ language: LANGUAGE, ...params }).toString()
+    if (!response.ok) {
+        throw new Error(response.status);
+    }
 
-  const response = await fetch(url, {
-    headers: {
-      Accept: 'application/json',
-      Authorization: `Bearer ${token}`,
-    },
-    signal,
-  })
-
-  if (!response.ok) {
-    throw new Error(`Błąd TMDB: ${response.status} ${response.statusText}`)
-  }
-
-  return response.json()
+    return response.json();
 }
 
-export function getPopular(page = 1, { signal } = {}) {
-  return tmdbFetch('/movie/popular', { params: { page }, signal })
+export function getPopular(page, signal) {
+    return tmdbFetch(`/movie/popular?page=${page}`, signal);
+}
+
+export function getMovie(movieId, signal) {
+    return tmdbFetch(`/movie/${movieId}`, signal);
+}
+
+export function searchMovies(query, signal) {
+    return tmdbFetch(`/search/movie?query=${encodeURIComponent(query)}`, signal);
 }

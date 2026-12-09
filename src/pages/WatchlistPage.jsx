@@ -1,9 +1,9 @@
 function WatchlistPage() {
-  return (
-    <section className="page">
-      <h1>Do obejrzenia</h1>
-    </section>
-  )
+    return (
+        <div>
+            <h1>Do obejrzenia</h1>
+        </div>
+    );
 }
 
-export default WatchlistPage
+export default WatchlistPage;

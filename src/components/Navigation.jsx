@@ -1,30 +1,13 @@
-import { NavLink } from 'react-router'
-import './Navigation.css'
-
-const links = [
-  { to: '/', label: 'Odkrywaj', end: true },
-  { to: '/do-obejrzenia', label: 'Do obejrzenia' },
-  { to: '/obejrzane', label: 'Obejrzane' },
-]
-
-function getLinkClassName({ isActive }) {
-  return isActive ? 'nav__link nav__link--active' : 'nav__link'
-}
+import { NavLink } from "react-router";
 
 function Navigation() {
-  return (
-    <nav className="nav" aria-label="Główna nawigacja">
-      <ul className="nav__list">
-        {links.map(({ to, label, end }) => (
-          <li key={to}>
-            <NavLink to={to} end={end} className={getLinkClassName}>
-              {label}
-            </NavLink>
-          </li>
-        ))}
-      </ul>
-    </nav>
-  )
+    return (
+        <nav className="nav">
+            <NavLink to="/">Odkrywaj</NavLink>
+            <NavLink to="/do-obejrzenia">Do obejrzenia</NavLink>
+            <NavLink to="/obejrzane">Obejrzane</NavLink>
+        </nav>
+    );
 }
 
-export default Navigation
+export default Navigation;

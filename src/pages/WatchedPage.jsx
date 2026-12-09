@@ -1,9 +1,9 @@
 function WatchedPage() {
-  return (
-    <section className="page">
-      <h1>Obejrzane</h1>
-    </section>
-  )
+    return (
+        <div>
+            <h1>Obejrzane</h1>
+        </div>
+    );
 }
 
-export default WatchedPage
+export default WatchedPage;

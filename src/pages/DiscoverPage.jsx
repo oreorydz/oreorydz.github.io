@@ -1,46 +1,53 @@
-import { useEffect, useState } from 'react'
-import { getPopular } from '../api/tmdb.js'
-import MovieGrid from '../components/MovieGrid.jsx'
+import { useEffect, useState } from "react";
+import { useSearchParams } from "react-router";
+import { getPopular, searchMovies } from "../api/tmdb";
+import MovieGrid from "../components/MovieGrid";
 
 function DiscoverPage() {
-  const [movies, setMovies] = useState([])
-  const [isLoading, setIsLoading] = useState(true)
-  const [error, setError] = useState(null)
+    const [searchParams] = useSearchParams();
+    const query = searchParams.get("szukaj");
+    const [movies, setMovies] = useState([]);
+    const [loading, setLoading] = useState(true);
+    const [error, setError] = useState(null);
 
-  useEffect(() => {
-    const controller = new AbortController()
+    useEffect(() => {
+        const controller = new AbortController();
 
-    async function loadMovies() {
-      setIsLoading(true)
-      setError(null)
-      try {
-        const data = await getPopular(1, { signal: controller.signal })
-        setMovies(data.results)
-      } catch (err) {
-        if (err.name === 'AbortError') return
-        setError(err.message)
-      } finally {
-        if (!controller.signal.aborted) setIsLoading(false)
-      }
-    }
+        const fetchMovies = async () => {
+            setLoading(true);
+            setError(null);
 
-    loadMovies()
+            try {
+                let data;
+                if (query) {
+                    data = await searchMovies(query, controller.signal);
+                } else {
+                    data = await getPopular(1, controller.signal);
+                }
+                setMovies(data.results);
+                setLoading(false);
+            } catch (err) {
+                if (err.name !== "AbortError") {
+                    setError(err.message);
+                    setLoading(false);
+                }
+            }
+        }
 
-    return () => controller.abort()
-  }, [])
+        fetchMovies();
 
-  return (
-    <section className="page">
-      <h1>Odkrywaj</h1>
-      {isLoading && <p className="status">Ładowanie popularnych filmów…</p>}
-      {error && (
-        <p className="status status--error" role="alert">
-          Nie udało się pobrać filmów. {error}
-        </p>
-      )}
-      {!isLoading && !error && <MovieGrid movies={movies} />}
-    </section>
-  )
+        return () => controller.abort();
+    }, [query]);
+
+    return (
+        <div>
+            <h1>{query ? `Wyniki wyszukiwania: ${query}` : "Odkrywaj"}</h1>
+
+            {loading && <p>Ładowanie...</p>}
+            {error && <p className="error">Nie udało się pobrać filmów (błąd {error})</p>}
+            <MovieGrid movies={movies} />
+        </div>
+    );
 }
 
-export default DiscoverPage
+export default DiscoverPage;
