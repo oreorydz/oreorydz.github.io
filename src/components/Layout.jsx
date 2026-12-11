@@ -5,12 +5,12 @@ import SearchBox from "./SearchBox";
 function Layout() {
     return (
         <div className="layout">
-            <SearchBox />
-
             <header className="header">
                 <span className="logo">Planer seansów</span>
                 <Navigation />
             </header>
+
+            <SearchBox />
 
             <main className="main">
                 <Outlet />
