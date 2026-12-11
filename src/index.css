@@ -91,6 +91,12 @@ h2 {
   border: 1px solid var(--color-border);
   border-radius: var(--radius);
   overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.movie-card a {
   color: var(--color-text);
   text-decoration: none;
 }
@@ -110,6 +116,20 @@ h2 {
 
 .movie-card p {
   margin: var(--space-sm);
+}
+
+.movie-card .watchlist-button {
+  margin: var(--space-sm);
+}
+
+.watchlist-button {
+  padding: var(--space-sm) var(--space-md);
+  border: 1px solid var(--color-accent);
+  border-radius: var(--radius);
+  background: var(--color-accent-bg);
+  color: var(--color-accent);
+  font: inherit;
+  cursor: pointer;
 }
 
 .movie-details .backdrop {

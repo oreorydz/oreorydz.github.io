@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router";
 import { BACKDROP_URL, getMovie } from "../api/tmdb";
+import WatchlistButton from "../components/WatchlistButton";
 
 function MovieDetailsPage() {
     const { movieId } = useParams();
@@ -53,6 +54,8 @@ function MovieDetailsPage() {
         <div className="movie-details">
             <img src={BACKDROP_URL + movie.backdrop_path} alt={movie.title} className="backdrop" />
             <h1>{movie.title}</h1>
+
+            <WatchlistButton movie={movie} />
 
             <ul>
                 <li>Ocena: {movie.vote_average.toFixed(1)}</li>
