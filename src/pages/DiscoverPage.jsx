@@ -1,7 +1,8 @@
 import { useEffect, useState } from "react";
 import { useSearchParams } from "react-router";
-import { getPopular, searchMovies } from "../api/tmdb";
+import { getMoviesByGenre, getPopular, searchMovies } from "../api/tmdb";
 import MovieGrid from "../components/MovieGrid";
+import GenreFilter from "../components/GenreFilter";
 
 function DiscoverPage() {
     const [searchParams] = useSearchParams();
@@ -9,6 +10,7 @@ function DiscoverPage() {
     const [movies, setMovies] = useState([]);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState(null);
+    const [genre, setGenre] = useState("");
 
     useEffect(() => {
         const controller = new AbortController();
@@ -21,6 +23,8 @@ function DiscoverPage() {
                 let data;
                 if (query) {
                     data = await searchMovies(query, controller.signal);
+                } else if (genre) {
+                    data = await getMoviesByGenre(genre, controller.signal);
                 } else {
                     data = await getPopular(1, controller.signal);
                 }
@@ -37,11 +41,13 @@ function DiscoverPage() {
         fetchMovies();
 
         return () => controller.abort();
-    }, [query]);
+    }, [query, genre]);
 
     return (
         <div>
             <h1>{query ? `Wyniki wyszukiwania: ${query}` : "Odkrywaj"}</h1>
+
+            {!query && <GenreFilter genre={genre} onChange={setGenre} />}
 
             {loading && <p>Ładowanie...</p>}
             {error && <p className="error">Nie udało się pobrać filmów (błąd {error})</p>}

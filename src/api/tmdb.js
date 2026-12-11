@@ -29,3 +29,11 @@ export function getMovie(movieId, signal) {
 export function searchMovies(query, signal) {
     return tmdbFetch(`/search/movie?query=${encodeURIComponent(query)}`, signal);
 }
+
+export function getGenres(signal) {
+    return tmdbFetch("/genre/movie/list", signal);
+}
+
+export function getMoviesByGenre(genreId, signal) {
+    return tmdbFetch(`/discover/movie?with_genres=${genreId}`, signal);
+}

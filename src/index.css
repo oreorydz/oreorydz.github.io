@@ -104,6 +104,17 @@ a {
   cursor: pointer;
 }
 
+.genre-filter {
+  margin-bottom: var(--space-lg);
+  padding: var(--space-sm) var(--space-md);
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  background: var(--color-card);
+  color: var(--color-heading);
+  font: inherit;
+  cursor: pointer;
+}
+
 .main {
   padding: var(--space-lg) 0;
 }
