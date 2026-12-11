@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router";
 import { BACKDROP_URL, getMovie } from "../api/tmdb";
 import WatchlistButton from "../components/WatchlistButton";
+import WatchedButton from "../components/WatchedButton";
 
 function MovieDetailsPage() {
     const { movieId } = useParams();
@@ -56,6 +57,7 @@ function MovieDetailsPage() {
             <h1>{movie.title}</h1>
 
             <WatchlistButton movie={movie} />
+            <WatchedButton movie={movie} />
 
             <ul>
                 <li>Ocena: {movie.vote_average.toFixed(1)}</li>

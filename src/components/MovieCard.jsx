@@ -1,6 +1,7 @@
 import { Link } from "react-router";
 import { POSTER_URL } from "../api/tmdb";
 import WatchlistButton from "./WatchlistButton";
+import WatchedButton from "./WatchedButton";
 
 function MovieCard({ movie }) {
     return (
@@ -12,6 +13,7 @@ function MovieCard({ movie }) {
             </Link>
 
             <WatchlistButton movie={movie} />
+            <WatchedButton movie={movie} />
         </div>
     );
 }

@@ -2,9 +2,11 @@ import { useState } from "react";
 import { RouterProvider } from "react-router";
 import { router } from "./router";
 import { WatchlistContext } from "./context/WatchlistContext";
+import { WatchedContext } from "./context/WatchedContext";
 
 function App() {
     const [watchlist, setWatchlist] = useState([]);
+    const [watched, setWatched] = useState([]);
 
     function toggleWatchlist(movie) {
         if (watchlist.some(m => m.id === movie.id)) {
@@ -14,9 +16,20 @@ function App() {
         }
     }
 
+    function toggleWatched(movie) {
+        if (watched.some(m => m.id === movie.id)) {
+            setWatched(watched.filter(m => m.id !== movie.id));
+        } else {
+            setWatched([...watched, movie]);
+            setWatchlist(watchlist.filter(m => m.id !== movie.id));
+        }
+    }
+
     return (
         <WatchlistContext value={{ watchlist, toggleWatchlist }}>
-            <RouterProvider router={router} />
+            <WatchedContext value={{ watched, toggleWatched }}>
+                <RouterProvider router={router} />
+            </WatchedContext>
         </WatchlistContext>
     );
 }

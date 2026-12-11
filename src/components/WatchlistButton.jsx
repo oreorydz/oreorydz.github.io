@@ -6,7 +6,7 @@ function WatchlistButton({ movie }) {
     const isAdded = watchlist.some(m => m.id === movie.id);
 
     return (
-        <button className="watchlist-button" onClick={() => toggleWatchlist(movie)}>
+        <button className="list-button" onClick={() => toggleWatchlist(movie)}>
             {isAdded ? "Usuń z listy" : "Do obejrzenia"}
         </button>
     );
